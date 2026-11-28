@@ -81,17 +81,26 @@ def rewrite_headline(headline: str, min_similarity: float = 0.62, max_attempts: 
     }
 
 
-if __name__ == "__main__":
-    test_headlines = [
-        "You Won't Believe What Elon Musk Just Announced About Tesla Batteries!",
-        "15 Shocking Secrets Miami Doctors Never Tell You About Sleep",
-        "Federal Reserve Holds Interest Rates Steady at 5.25 Percent"
-    ]
+def _print_result(result: dict) -> None:
+    print("-" * 60)
+    print(f"Original   : {result['original']}")
+    print(f"Clickbait  : {result['is_clickbait']} (p={result['probability']:.3f})")
+    print(f"Rewritten  : {result['rewritten']}")
+    print(f"Similarity : {result['similarity']} | Entities kept: {result['entities_preserved']}")
 
-    for h in test_headlines:
-        result = rewrite_headline(h)
-        print("-" * 60)
-        print(f"Original  : {result['original']}")
-        print(f"Verdict   : {result['verdict']} (p={result['probability']})")
-        print(f"Rewritten : {result['rewritten']}")
-        print(f"Similarity: {result['similarity']} | Entities kept: {result['entities_preserved']}")
+
+if __name__ == "__main__":
+    print("Enter headlines to check and rewrite. Type 'quit' or press Enter on an empty line to exit.")
+    while True:
+        try:
+            headline = input("\nHeadline> ").strip()
+        except (KeyboardInterrupt, EOFError):
+            print("\nExiting.")
+            break
+
+        if not headline or headline.lower() in {"quit", "exit", "q"}:
+            print("Exiting.")
+            break
+
+        result = rewrite_headline(headline)
+        _print_result(result)
