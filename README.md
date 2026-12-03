@@ -7,6 +7,7 @@ Hybrid NLP pipeline combining linguistic feature extraction (393 features: lexic
 - `clickbait.py` — Feature extraction module (lexical, syntactic, sentiment, and dense embeddings).
 - `train.py` — Model training script on the Kaggle clickbait dataset (`clickbait_data.csv`).
 - `classifier.py` — Inference wrapper (`predict_clickbait`) using the trained `clickbait_model.joblib`.
+- `evaluate.py` — Interactive manual headline scorer and CSV batch evaluation/scoring script (`manual` and `csv` modes).
 - `rewrite.py` — End-to-end detection and factual rewriting pipeline with entity preservation and cosine similarity validation.
 - `debug.py` — Diagnostic script for inspecting linguistic triggers, NER entities, and latency on sample datasets.
 - `Modelfile` — Custom Ollama configuration for the `neutral-editor` model.
@@ -46,6 +47,35 @@ Run the end-to-end rewrite test on sample headlines:
 Expected output:
 - Clickbait headlines receive `Verdict: 1`, a neutralized rewrite, cosine similarity `>= 0.62`, and `Entities kept: True`.
 - Normal news headlines receive `Verdict: 0` and are skipped without modification.
+
+## Scoring & Evaluating Headlines (`evaluate.py`)
+
+The evaluation script supports two modes—**`manual`** (default) for scoring headlines on the fly and launching guided CSV prompts, and **`csv`** for batch scoring or evaluating datasets with optional pre-scored labels.
+
+### 1. Manual Mode (Default)
+
+Start manual mode directly (or pass `manual` explicitly):
+
+   python evaluate.py
+   # or: python evaluate.py manual
+
+At the `Headline>` prompt:
+- Type or paste any headline and press `Enter` to get its verdict (`0` or `1`) and probability score.
+- Type `csv` to start a guided prompt for CSV scoring (file path, number of headlines to score or `Enter` for all, headline column name, optional pre-scored label column, and optional output CSV path).
+- Type `quit`, `exit`, or `q` (or press `Ctrl+C`) to exit.
+
+### 2. CSV Mode
+
+Score or evaluate a CSV file directly via CLI arguments:
+
+   # Score all headlines in a CSV (no labels required)
+   python evaluate.py csv path/to/headlines.csv
+
+   # Evaluate against a pre-scored label column on a random sample of 25 rows
+   python evaluate.py csv path/to/test.csv --headline-col text --label-col label -n 25
+
+   # Save predictions (pred_verdict and pred_probability) to a new CSV
+   python evaluate.py csv path/to/headlines.csv -o scored_headlines.csv
 
 ## Optional: Running Diagnostics & Retraining
 
