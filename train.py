@@ -8,7 +8,7 @@ from sklearn.metrics import classification_report, accuracy_score, f1_score
 from clickbait import analyze_headline, embedder
 
 # 1. Load dataset
-df = pd.read_csv("clickbait_data.csv")
+df = pd.read_csv("datasets/clickbait_data.csv")
 df = df.dropna(subset=["headline", "clickbait"])
 
 print(f"Loaded {len(df)} headlines. Starting feature extraction...")
